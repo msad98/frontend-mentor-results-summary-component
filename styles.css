@@ -1,0 +1,220 @@
+/* Goal: learn plain html and css without advanced layout techniques such as flexbox or grid*/
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-size: 1.14rem;
+  font-family: "Hanken Grotesk", sans-serif;
+  background-color: var(--pale-blue);
+}
+
+main {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.container {
+  display: table; /* helps to have children of equal height,all children of this container will have the height of the largest child-height */
+  max-width: 700px;
+  width: 80%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 26px;
+  overflow: hidden;
+  background-color: white;
+}
+
+.result,
+.summary {
+  display: table-cell;
+  vertical-align: top;
+  width: 50%;
+  padding: 2rem;
+}
+
+.result {
+  background: linear-gradient(var(--light-slate-blue), var(--light-royal-blue));
+  color: white;
+  text-align: center;
+  border-radius: 26px;
+}
+
+.score {
+  border-radius: 50%;
+  padding: 1rem;
+  background: linear-gradient(var(--violet-blue), var(--persian-blue));
+  width: 180px;
+  height: 180px;
+  margin: auto;
+  text-align: center;
+}
+
+.score h1 {
+  font-size: 72px;
+}
+
+.result p {
+  color: var(--light-lavender);
+}
+
+.result h3 {
+  margin: 1.2rem 0;
+}
+
+.summary {
+  background-color: white;
+  color: var(--dark-gray-blue);
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.summary-item {
+  display: table; /* allows horizontal alignment of table cell children (in our case: key and value) */
+  width: 100%;
+  border-radius: 10px;
+  color: grey;
+  padding: 0.8rem;
+  margin-top: 1.5rem;
+  font-weight: 700;
+}
+
+.summary-item i {
+  margin-right: 8px;
+}
+
+.summary-item-key,
+.summary-item-value {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.summary-item-key {
+  text-align: left;
+}
+
+.summary-item-value {
+  text-align: right;
+}
+
+.summary-item-value .score-value {
+  color: var(--dark-gray-blue);
+  font-weight: 700;
+}
+
+.summary-item.red {
+  background-color: var(--light-red-background);
+}
+.summary-item.red .summary-item-key {
+  color: var(--light-red);
+}
+
+.summary-item.yellow {
+  background-color: var(--orange-yellow-background);
+}
+.summary-item.yellow .summary-item-key {
+  color: var(--orange-yellow);
+}
+
+.summary-item.green {
+  background-color: var(--green-teal-background);
+}
+.summary-item.summary-item.green .summary-item-key {
+  color: var(--green-teal);
+}
+
+.summary-item.blue {
+  background-color: var(--primary-color-background);
+}
+.summary-item.blue .summary-item-key {
+  color: var(--primary-color);
+}
+
+button {
+  margin-top: 3rem;
+  align-self: center;
+  background-color: var(--dark-gray-blue);
+  border: none;
+  cursor: pointer;
+  color: var(--pale-blue);
+  padding: 0.8rem 2.5rem;
+  border-radius: 26px;
+  font-size: 18px;
+  font-weight: 700;
+  width: 100%;
+}
+
+button:hover,
+button:focus,
+button:active {
+  background: linear-gradient(var(--light-slate-blue), var(--light-royal-blue));
+}
+
+@media (max-width: 767px) {
+  body {
+    background-color: white;
+  }
+
+  .container {
+    position: static;
+    transform: none;
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .result,
+  .summary {
+    display: block;
+    width: 100%;
+  }
+
+  .result {
+    padding: 0.8rem 1.5rem;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  .summary {
+    border-radius: 0;
+    font-size: 16px;
+  }
+}
+
+/* Color variables */
+:root {
+  --primary-color: hsl(234, 85%, 45%);
+  --primary-color-background: hsla(234, 85%, 45%, 0.1);
+  --light-red: hsl(0, 100%, 67%);
+  --light-red-background: hsla(0, 100%, 67%, 0.1);
+  --orange-yellow: hsl(39, 100%, 56%);
+  --orange-yellow-background: hsla(39, 100%, 56%, 0.1);
+
+  --green-teal: hsl(166, 100%, 37%);
+  --green-teal-background: hsla(166, 100%, 37%, 0.1);
+
+  --light-slate-blue: hsl(252, 100%, 67%);
+  --light-royal-blue: hsl(241, 81%, 54%);
+
+  --violet-blue: hsla(256, 72%, 46%, 1);
+  --persian-blue: hsla(241, 72%, 46%, 0);
+
+  --pale-blue: hsl(221, 100%, 96%);
+  --light-lavender: hsl(241, 100%, 89%);
+  --dark-gray-blue: hsl(224, 30%, 27%);
+}
